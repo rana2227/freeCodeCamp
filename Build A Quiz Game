@@ -1,0 +1,55 @@
+var questions = [];
+const question1 = {
+  category:"Gegraphy",
+  question:"What is the capital of France?",
+  choices:["A. London", "B. Berlin","C. Paris"],
+  answer:"C. Paris"
+}
+const question2 = {
+  category:"Math",
+  question:"What is 5 + 7?",
+  choices:["A. 10", "B. 12", "C. 14"],
+  answer:"B. 12"
+}
+const question3 = {
+  category:"Geology",
+  question:"Which planet is known as the Red Planet?",
+  choices:["A. Mars", "B. Jupiter", "C. Venus"],
+  answer:"A. Mars"
+}
+const question4 = {
+  category:"Literary",
+  question:"Who wrote 'Romo and Juliet'?",
+  choices:["A. MarK Twain", "B. Charles Dickens", "C. William Shakespeare"],
+  answer:"C. William Shakespeare"
+}
+const question5 = {
+  category:"Geography",
+  question:"What is the largest ocean on Earth?",
+  choices:["A. Atlantic", "B. Indian", "C. Pacific"],
+  answer:"C. Pacific"
+}
+//fill array of Questions
+questions.push(question1);
+questions.push(question2);
+questions.push(question3);
+questions.push(question4);
+questions.push(question5);
+
+//returns a random question object from the array. 
+const getRandomQuestion = questions => questions[Math.floor(Math.random()*questions.length)];
+
+// takes the array of the available choices as a parameter, and returns a random answer to the selected question.
+const getRandomComputerChoice = choices => choices[Math.floor(Math.random()*choices.length)];
+
+//Chek the correct Answer
+function getResults(question, computerAnswer) {
+  if(question.answer === computerAnswer) {
+    return "The computer's choice is correct!";
+  } else {
+    return `The computer's choice is wrong. The correct answer is: ${question.answer}`
+  }
+}
+const randomQuestion = getRandomQuestion(questions);
+const randomChoice = getRandomComputerChoice(randomQuestion.choices);
+console.log(getResults(randomQuestion, randomChoice));
